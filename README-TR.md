@@ -1,6 +1,6 @@
 # BetaGuard PHP Loader
 
-[![Sürüm](https://img.shields.io/github/v/release/betaguards/betaloader?label=S%C3%BCr%C3%BCm&style=flat-square&color=2563eb)](https://github.com/betaguards/betaloader/releases) [![İndirme](https://img.shields.io/github/downloads/betaguards/betaloader/total?label=%C4%B0ndirme&style=flat-square&color=16a34a)](https://github.com/betaguards/betaloader/releases) [![PHP](https://img.shields.io/badge/PHP-8.1--8.6-777bb4?style=flat-square&logo=php&logoColor=white)](https://github.com/betaguards/betaloader/releases) [![Platform](https://img.shields.io/badge/Platform-Linux%20%26%20Windows-0ea5e9?style=flat-square)](https://github.com/betaguards/betaloader/releases) [![Yıldız](https://img.shields.io/github/stars/betaguards/betaloader?label=Y%C4%B1ld%C4%B1z&style=flat-square&color=f59e0b)](https://github.com/betaguards/betaloader/stargazers) [![Lisans: MIT](https://img.shields.io/badge/Lisans-MIT-yellow.svg?style=flat-square)](./LICENSE)
+[![Sürüm](https://flat.badgen.net/github/release/betaguards/betaloader?label=S%C3%BCr%C3%BCm&color=blue)](https://github.com/betaguards/betaloader/releases) [![İndirme](https://flat.badgen.net/github/assets-dl/betaguards/betaloader?label=%C4%B0ndirme&color=green)](https://github.com/betaguards/betaloader/releases) [![PHP](https://flat.badgen.net/badge/PHP/8.1-8.6/purple)](https://github.com/betaguards/betaloader/releases) [![Platform](https://flat.badgen.net/badge/Platform/Linux%20%26%20Windows/cyan)](https://github.com/betaguards/betaloader/releases) [![Yıldız](https://flat.badgen.net/github/stars/betaguards/betaloader?label=Y%C4%B1ld%C4%B1z&color=orange)](https://github.com/betaguards/betaloader/stargazers) [![Lisans: MIT](https://flat.badgen.net/badge/Lisans/MIT/yellow)](./LICENSE)
 
 > **Diller:** [English (README.md)](./README.md) | **Türkçe**
 
@@ -163,9 +163,19 @@ Parametreli kullanım (doğrudan veya çevrimdışı):
 | Direktif | Varsayılan | Açıklama |
 | :--- | :--- | :--- |
 | `betaguard.enable` | `1` | BetaGuard yükleyicisini etkinleştirir (`1`) veya kapatır (`0`). |
-| `betaguard.license_path` | `""` | `.lic` lisans dosyasının tam yolu (`clear_env=yes` olan PHP-FPM/LSPHP için önerilir). |
+| `betaguard.license_path` | `""` | **İsteğe bağlı (zorunlu değildir).** Lisans dosyasını web kökü dışına koymak veya tek bir özel yol belirtmek için kullanılır (`PHP_INI_SYSTEM`: çalışma anında `ini_set`, `.user.ini` veya `.htaccess` ile değiştirilemez). |
 | `betaguard.block_debuggers` | `1` | Debugger ve inceleme eklentilerini (`xdebug`, `vld`, `uopz`, `runkit7`, `phpdbg`) engeller. |
 | `betaguard.strict_preload` | `0` | Sıkı `LD_PRELOAD` kontrolü (CloudLinux CageFS / LVE uyumu için `0` önerilir). |
+
+### Lisans Dosyası Konumu (`betaguard.lic`)
+
+- **Lisanssız şifrelemede gerekmez:** Şifreleme sırasında lisans zorunluluğu açılmadıysa `betaguard.lic` dosyası aranmaz.
+- **`httpdocs/` ve `public_html/` içinde doğrudan çalışır:** Lisanslı projelerde `php.ini` ayarı **zorunlu değildir**. `betaguard.lic` dosyasını proje köküne (`httpdocs/` veya `public_html/`) koymanız yeterlidir; loader çalışan PHP dosyasından yukarı doğru **en fazla 4 üst klasörde** `betaguard.lic` dosyasını otomatik bulur.
+- **Laravel / Symfony / `public/` yapılarında avantajlıdır:** `httpdocs/betaguard.lic` konumu hem `httpdocs/public/index.php` tarafından otomatik bulunur hem de web kökü dışında kalır.
+- **Arama sırası:** (1) `php.ini` içindeki `betaguard.license_path` (`PHP_INI_SYSTEM`), (2) `BETAGUARD_LICENSE` ortam değişkeni, (3) çalışan PHP dosyasından yukarı en fazla 4 üst klasörde otomatik `betaguard.lic` araması.
+- **İsteğe bağlı ek güvenlik:** Daha yüksek yalıtım isteyen sunucu yöneticileri `betaguard.lic` dosyasını web kökü dışına (ör. `/etc/betaguard/betaguard.lic`) taşıyıp `betaguard.license_path` ile tanımlayabilir. Klasik `public_html/` kökünde tutuyorsanız `.htaccess` veya Nginx kuralıyla tarayıcıdan indirilmesini kapatabilirsiniz (`betaguard.lic` zaten Ed25519 imzalıdır ve domain, IP, MAC, süre ile isteğe bağlı `key_share` kilidi taşır).
+
+> **Adım Adım Tam Rehber:** [DOMAIN-LICENSING-TR.md](./DOMAIN-LICENSING-TR.md) (Türkçe) veya [DOMAIN-LICENSING.md](./DOMAIN-LICENSING.md) (English).
 
 ---
 

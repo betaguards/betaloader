@@ -1,6 +1,6 @@
 # BetaGuard PHP Loader
 
-[![Release](https://img.shields.io/github/v/release/betaguards/betaloader?style=flat-square&color=2563eb)](https://github.com/betaguards/betaloader/releases) [![Downloads](https://img.shields.io/github/downloads/betaguards/betaloader/total?style=flat-square&color=16a34a)](https://github.com/betaguards/betaloader/releases) [![PHP](https://img.shields.io/badge/PHP-8.1--8.6-777bb4?style=flat-square&logo=php&logoColor=white)](https://github.com/betaguards/betaloader/releases) [![Platform](https://img.shields.io/badge/Platform-Linux%20%26%20Windows-0ea5e9?style=flat-square)](https://github.com/betaguards/betaloader/releases) [![Stars](https://img.shields.io/github/stars/betaguards/betaloader?style=flat-square&color=f59e0b)](https://github.com/betaguards/betaloader/stargazers) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
+[![Release](https://flat.badgen.net/github/release/betaguards/betaloader?color=blue)](https://github.com/betaguards/betaloader/releases) [![Downloads](https://flat.badgen.net/github/assets-dl/betaguards/betaloader?color=green)](https://github.com/betaguards/betaloader/releases) [![PHP](https://flat.badgen.net/badge/PHP/8.1-8.6/purple)](https://github.com/betaguards/betaloader/releases) [![Platform](https://flat.badgen.net/badge/Platform/Linux%20%26%20Windows/cyan)](https://github.com/betaguards/betaloader/releases) [![Stars](https://flat.badgen.net/github/stars/betaguards/betaloader?color=orange)](https://github.com/betaguards/betaloader/stargazers) [![License: MIT](https://flat.badgen.net/badge/License/MIT/yellow)](./LICENSE)
 
 > **Languages:** **English** | [Türkçe (README-TR.md)](./README-TR.md)
 
@@ -163,9 +163,19 @@ With explicit parameters (download or offline):
 | Directive | Default | Description |
 | :--- | :--- | :--- |
 | `betaguard.enable` | `1` | Enable (`1`) or disable (`0`) the BetaGuard runtime loader. |
-| `betaguard.license_path` | `""` | Absolute path to the `.lic` license file (recommended for PHP-FPM/LSPHP where `clear_env=yes`). |
+| `betaguard.license_path` | `""` | **Optional (not required).** Used when placing the license file outside the web root or pinning a single custom path (`PHP_INI_SYSTEM`: cannot be overridden at runtime via `ini_set`, `.user.ini`, or `.htaccess`). |
 | `betaguard.block_debuggers` | `1` | Block attached debuggers/introspection extensions (`xdebug`, `vld`, `uopz`, `runkit7`, `phpdbg`). |
 | `betaguard.strict_preload` | `0` | Strict `LD_PRELOAD` check (`0` recommended for CloudLinux CageFS / LVE compatibility). |
+
+### License File Placement (`betaguard.lic`)
+
+- **Not needed for unlicensed builds:** Projects encoded without license enforcement run without any `betaguard.lic` file.
+- **Works directly inside `httpdocs/` or `public_html/`:** No `php.ini` edit is **required** for licensed projects. Place `betaguard.lic` in your project root (`httpdocs/` or `public_html/`); the loader automatically searches up to **4 parent directories** above the running PHP script.
+- **Ideal for Laravel / Symfony / `public/` layouts:** Placing `httpdocs/betaguard.lic` lets `httpdocs/public/index.php` discover it automatically while keeping the file outside the public web root.
+- **Lookup order:** (1) `php.ini` `betaguard.license_path` (`PHP_INI_SYSTEM`), (2) `BETAGUARD_LICENSE` environment variable, (3) automatic upward scan (max 4 parent directories) for `betaguard.lic`.
+- **Optional extra hardening:** Server administrators who want stricter isolation can store `betaguard.lic` outside the web root (for example `/etc/betaguard/betaguard.lic`) and pin it with `betaguard.license_path`. If you keep it inside a classic `public_html/` document root, block direct HTTP downloads via `.htaccess` or Nginx (the file is already Ed25519-signed and locked to domain, IP, MAC, expiry, and optional `key_share`).
+
+> **Full Step-by-Step Guide:** See [DOMAIN-LICENSING.md](./DOMAIN-LICENSING.md) (English) or [DOMAIN-LICENSING-TR.md](./DOMAIN-LICENSING-TR.md) (Türkçe).
 
 ---
 

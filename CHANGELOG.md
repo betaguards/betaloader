@@ -10,6 +10,10 @@ Versioning scheme: `v1.0.01` -> `v1.0.02` -> ... -> `v1.0.99` -> `v1.1.00`.
 - **Official Plesk Obsidian Extension:** Added `betaguard-plesk-extension-v1.0.04.zip` release asset for one-click admin installation and PHP-FPM/`lsphp` status management.
 - **MAC Address License Locking:** Added platform MAC address reading (Linux `/sys/class/net/*/address`, Windows `GetAdaptersInfo` via `iphlpapi.lib`) in `betaguard-core` / `betaguard-ffi`.
 - **Changelog Inclusion:** Added `CHANGELOG.md` to the repository and release archives.
+- **Domain Licensing Guides (`DOMAIN-LICENSING.md` / `DOMAIN-LICENSING-TR.md`):** Documented `httpdocs/`/`public_html/` auto-discovery, optional `betaguard.license_path` (`PHP_INI_SYSTEM`), `.htaccess`/Nginx hardening, and `betaguard_license_info()`.
+
+### Fixed
+- Replaced broken `img.shields.io` dynamic README badges (`520`/`500`) with `flat.badgen.net` badges.
 
 ## [v1.0.03] - 2026-12-27
 ### Added
