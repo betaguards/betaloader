@@ -31,13 +31,13 @@ log_err()  { printf '\033[0;31m[HATA]\033[0m  %s\n' "$*" >&2; }
 
 usage() {
   cat <<'EOF'
-BetaGuard Linux PHP Loader Kurulum Betiği (v1.0.01)
+BetaGuard Linux PHP Loader Kurulum Betiği (v1.0.05)
 
 Kullanım:
   sudo bash install.sh [seçenekler]
 
 Örnek (GitHub Releases):
-  sudo bash install.sh --repo betaguards/betaloader --version v1.0.01
+  sudo bash install.sh --repo betaguards/betaloader --version v1.0.05
 
 Örnek (GitHub Raw Dal):
   sudo bash install.sh --repo betaguards/betaloader --source raw --branch main
@@ -47,7 +47,7 @@ Kullanım:
 
 Seçenekler:
   --repo <owner/repo>       GitHub deposu (varsayılan: betaguards/betaloader)
-  --version <tag|latest>    Release etiketi (varsayılan: v1.0.01)
+  --version <tag|latest>    Release etiketi (varsayılan: v1.0.05)
   --branch <dal>            --source raw için dal adı (varsayılan: main)
   --source <releases|raw>   İndirme kaynağı türü (varsayılan: releases)
   --base-url <url>          Özel HTTP/HTTPS temel URL (sonunda / olmadan)
@@ -295,8 +295,10 @@ build_ini_content() {
   local so_name="$1"
   local content
   content="; BetaGuard PHP Loader (PHP-FPM & LSPHP & PHP 8.5+ dahili OPcache uyumlu)
-extension=${so_name}
+zend_extension=${so_name}
 betaguard.enable=1
+betaguard.block_debuggers=1
+betaguard.strict_preload=0
 "
   if [[ -n "$BETAGUARD_LICENSE_PATH" ]]; then
     content="${content}betaguard.license_path=\"${BETAGUARD_LICENSE_PATH}\"
@@ -312,7 +314,7 @@ write_ini_file() {
   content="$(build_ini_content "$so_name")"
 
   if [[ "$BETAGUARD_DRY_RUN" -eq 1 ]]; then
-    log_info "[DRY-RUN] INI yazılacak: $ini_path (extension=$so_name)"
+    log_info "[DRY-RUN] INI yazılacak: $ini_path (zend_extension=$so_name)"
     return 0
   fi
   mkdir -p "$(dirname "$ini_path")"
@@ -321,14 +323,14 @@ write_ini_file() {
   log_ok "INI yazıldı: $ini_path"
 }
 
-remove_php_ini_block() {
+strip_stray_betaguard_from_ini() {
   local php_ini="$1"
   [[ -f "$php_ini" ]] || return 0
-  if ! grep -q '^; BEGIN BetaGuard Loader$' "$php_ini" 2>/dev/null; then
+  if ! grep -iq 'betaguard' "$php_ini" 2>/dev/null; then
     return 0
   fi
   if [[ "$BETAGUARD_DRY_RUN" -eq 1 ]]; then
-    log_info "[DRY-RUN] php.ini BetaGuard bloğu silinecek: $php_ini"
+    log_info "[DRY-RUN] php.ini içindeki eski/çift BetaGuard satırları temizlenecek: $php_ini"
     return 0
   fi
   local tmp_ini
@@ -336,22 +338,28 @@ remove_php_ini_block() {
   awk '
     /^; BEGIN BetaGuard Loader$/ { skip=1; next }
     /^; END BetaGuard Loader$/   { skip=0; next }
-    !skip { print }
+    skip { next }
+    tolower($0) ~ /betaguard/ { next }
+    { print }
   ' "$php_ini" > "$tmp_ini"
   cat "$tmp_ini" > "$php_ini"
   rm -f "$tmp_ini"
-  log_ok "php.ini BetaGuard bloğu temizlendi: $php_ini"
+  log_ok "php.ini eski/çift BetaGuard satırları temizlendi: $php_ini"
+}
+
+remove_php_ini_block() {
+  strip_stray_betaguard_from_ini "$1"
 }
 
 write_php_ini_block() {
   local php_ini="$1"
   local so_name="$2"
   if [[ -z "$php_ini" || ! -f "$php_ini" ]]; then
-    log_warn "scan_dir boş ve yüklü php.ini bulunamadı; manuel ekleyin: extension=${so_name}"
+    log_warn "scan_dir boş ve yüklü php.ini bulunamadı; manuel ekleyin: zend_extension=${so_name}"
     return 0
   fi
   if [[ "$BETAGUARD_DRY_RUN" -eq 1 ]]; then
-    log_info "[DRY-RUN] php.ini içine BetaGuard bloğu yazılacak: $php_ini (extension=$so_name)"
+    log_info "[DRY-RUN] php.ini içine BetaGuard bloğu yazılacak: $php_ini (zend_extension=$so_name)"
     return 0
   fi
   local tmp_ini
@@ -359,7 +367,9 @@ write_php_ini_block() {
   awk '
     /^; BEGIN BetaGuard Loader$/ { skip=1; next }
     /^; END BetaGuard Loader$/   { skip=0; next }
-    !skip { print }
+    skip { next }
+    tolower($0) ~ /betaguard/ { next }
+    { print }
   ' "$php_ini" > "$tmp_ini"
   {
     cat "$tmp_ini"
@@ -399,9 +409,9 @@ reload_services() {
     log_info "LiteSpeed/OpenLiteSpeed yeniden yükleniyor (lswsctrl reload)"
     /usr/local/lsws/bin/lswsctrl reload >/dev/null 2>&1 || log_warn "lswsctrl reload başarısız."
   fi
-  # PHP-FPM/LSPHP worker süreçlerinin eski opcache belleklerini temizle
+  # PHP-FPM/LSPHP worker süreçlerinin eski opcache belleklerini temizle (yalnız gerçek lsphp süreci)
   if command -v pkill >/dev/null 2>&1; then
-    pkill -USR2 -f 'lsphp' >/dev/null 2>&1 || true
+    pkill -USR2 -x 'lsphp' >/dev/null 2>&1 || true
   fi
 }
 
@@ -425,7 +435,11 @@ fi
 
 INSTALLED_COUNT=0
 for php_bin in "${FOUND_PHPS[@]}"; do
-  mm="$("$php_bin" -r 'echo PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION;' 2>/dev/null || true)"
+  if [[ "$php_bin" == *lsphp* ]]; then
+    mm="$("$php_bin" -v 2>/dev/null | sed -n 's/^PHP \([0-9]\+\.[0-9]\+\).*/\1/p' | head -n 1 || true)"
+  else
+    mm="$("$php_bin" -r 'echo PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION;' 2>/dev/null || true)"
+  fi
   [[ -n "$mm" ]] || continue
   if ! is_supported_mm "$mm"; then
     continue
@@ -434,7 +448,11 @@ for php_bin in "${FOUND_PHPS[@]}"; do
     continue
   fi
 
-  ext_dir="$("$php_bin" -r 'echo ini_get("extension_dir");' 2>/dev/null || true)"
+  if [[ "$php_bin" == *lsphp* ]]; then
+    ext_dir="$("$php_bin" -i 2>/dev/null | sed -n 's/^extension_dir => \([^ ]*\).*/\1/p' | head -n 1 || true)"
+  else
+    ext_dir="$("$php_bin" -r 'echo ini_get("extension_dir");' 2>/dev/null || true)"
+  fi
   so_name="${SO_PREFIX}_${mm}.so"
   if [[ -z "$ext_dir" ]]; then
     log_warn "extension_dir okunamadı: $php_bin"
@@ -484,26 +502,56 @@ for php_bin in "${FOUND_PHPS[@]}"; do
     fi
     verify_sha256_if_present "$local_so" "$so_name" "$BASE_URL" "$TMP_DIR/${so_name}.sha256"
     mkdir -p "$ext_dir"
-    cp -f "$local_so" "${ext_dir%/}/${so_name}"
-    chmod 0755 "${ext_dir%/}/${so_name}"
-    log_ok "Kopyalandı: ${ext_dir%/}/${so_name}"
+    # Atomik değiştirme: çalışan PHP-FPM/LSPHP süreçlerinin bellekteki .so dosyasını bozmadan (ld.so SIGSEGV olmadan) güncelle
+    local_stage="${ext_dir%/}/${so_name}.tmp.$$"
+    install -m 0755 "$local_so" "$local_stage"
+    mv -f "$local_stage" "${ext_dir%/}/${so_name}"
+    log_ok "Atomik olarak kuruldu: ${ext_dir%/}/${so_name}"
   else
     log_info "[DRY-RUN] Kurulacak: ${ext_dir%/}/${so_name}"
   fi
 
+  # Çift yükleme (Module "betaguard" is already loaded -> SIGSEGV) önlemek için ana php.ini içindeki eski kayıtları temizle
+  loaded_php_ini=""
+  if [[ "$php_bin" == *lsphp* ]]; then
+    loaded_php_ini="$("$php_bin" -i 2>/dev/null | sed -n 's/^Loaded Configuration File => //p' | head -n 1 | tr -d '\r' || true)"
+  else
+    loaded_php_ini="$("$php_bin" -r 'echo php_ini_loaded_file() ?: "";' 2>/dev/null || true)"
+  fi
+  [[ "$loaded_php_ini" == "(none)" ]] && loaded_php_ini=""
+
   ini_written=0
   while IFS= read -r ini_path; do
     [[ -z "$ini_path" ]] && continue
+    # Aynı scan_dir içinde kalmış diğer *betaguard*.ini kopyalarını temizle
+    ini_dir="$(dirname "$ini_path")"
+    if [[ -d "$ini_dir" && "$BETAGUARD_DRY_RUN" -eq 0 ]]; then
+      for old_ini in "$ini_dir"/*betaguard*.ini; do
+        if [[ -f "$old_ini" && "$old_ini" != "$ini_path" ]]; then
+          rm -f "$old_ini"
+          log_ok "Eski/çift INI kaldırıldı: $old_ini"
+        fi
+      done
+    fi
     write_ini_file "$ini_path" "$so_name"
     ini_written=$((ini_written + 1))
   done < <(collect_ini_targets "$php_bin" "$mm" | sort -u)
-  if [[ "$ini_written" -eq 0 ]]; then
-    loaded_php_ini="$("$php_bin" -r 'echo php_ini_loaded_file() ?: "";' 2>/dev/null || true)"
+  if [[ "$ini_written" -gt 0 ]]; then
+    if [[ -n "$loaded_php_ini" ]]; then
+      strip_stray_betaguard_from_ini "$loaded_php_ini"
+    fi
+  else
     write_php_ini_block "$loaded_php_ini" "$so_name"
   fi
 
   if [[ "$BETAGUARD_DRY_RUN" -eq 0 ]]; then
-    loaded_ver="$("$php_bin" -r 'echo extension_loaded("betaguard") && function_exists("betaguard_loader_version") ? betaguard_loader_version() : "NO";' 2>/dev/null || echo "ERR")"
+    if [[ "$php_bin" == *lsphp* ]]; then
+      loaded_ver="$("$php_bin" -v 2>/dev/null | sed -n 's/.*BetaGuard \(v[0-9][0-9.]*\).*/\1/p' | head -n 1 || true)"
+      [[ -z "$loaded_ver" ]] && loaded_ver="$("$php_bin" -i 2>/dev/null | sed -n 's/^Yükleyici Sürümü => \(v[0-9][0-9.]*\).*/\1/p' | head -n 1 || true)"
+      [[ -z "$loaded_ver" ]] && loaded_ver="NO"
+    else
+      loaded_ver="$("$php_bin" -r 'echo extension_loaded("betaguard") && function_exists("betaguard_loader_version") ? betaguard_loader_version() : "NO";' 2>/dev/null || echo "ERR")"
+    fi
     if [[ "$loaded_ver" == "NO" || "$loaded_ver" == "ERR" ]]; then
       log_warn "Doğrulama uyarısı ($php_bin): betaguard_loader_version() -> $loaded_ver"
     else
