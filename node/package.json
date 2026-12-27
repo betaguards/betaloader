@@ -1,0 +1,29 @@
+{
+  "name": "@betaguard/loader",
+  "version": "1.0.4",
+  "description": "Universal N-API v8 runtime loader for BetaGuard protected Node.js (16-26+) applications and hybrid Vue/React backends.",
+  "main": "index.js",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "os": [
+    "win32",
+    "linux"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
+  "files": [
+    "index.js",
+    "package.json",
+    "bin/"
+  ],
+  "homepage": "https://betasoft.com.tr",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/betaguards/betaloader.git"
+  }
+}
+

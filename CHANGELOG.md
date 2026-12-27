@@ -11,8 +11,12 @@ Versioning scheme: `v1.0.01` -> `v1.0.02` -> ... -> `v1.0.99` -> `v1.1.00`.
 - **MAC Address License Locking:** Added platform MAC address reading (Linux `/sys/class/net/*/address`, Windows `GetAdaptersInfo` via `iphlpapi.lib`) in `betaguard-core` / `betaguard-ffi`.
 - **Changelog Inclusion:** Added `CHANGELOG.md` to the repository and release archives.
 - **Domain Licensing Guides (`DOMAIN-LICENSING.md` / `DOMAIN-LICENSING-TR.md`):** Documented `httpdocs/`/`public_html/` auto-discovery, optional `betaguard.license_path` (`PHP_INI_SYSTEM`), `.htaccess`/Nginx hardening, and `betaguard_license_info()`.
+- **Universal Node.js `16–26+` N-API v8 Loader (`node/`):** Added single ABI-stable `.node` binaries for `win32-x64`, `linux-x64`, and `linux-arm64` (`betaguard-v1.0.04-node.tar.gz`) reusing the same `betaguard.lic` license engine.
+- **Plesk Extension Dynamic Auto-Update:** Added `check-update` / `update` actions to `betaguardctl` and panel UI buttons to update PHP-FPM / `lsphp` loaders directly from GitHub Releases.
 
 ### Fixed
+- Fixed PHP `BGOA v1` strict bytecode crash (`CG(arena)` / `CG(compiled_filename)` / `cache_size` / `sizeof(zend_function)`).
+- Fixed `bg_get_version_str()` in `betaguard-ffi` (`v1.0.01` -> `v1.0.04`).
 - Replaced broken `img.shields.io` dynamic README badges (`520`/`500`) with `flat.badgen.net` badges.
 
 ## [v1.0.03] - 2026-12-27

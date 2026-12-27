@@ -4,11 +4,13 @@
 
 > **Diller:** [English (README.md)](./README.md) | **Türkçe**
 
-**Doğrudan Release İndirmeleri (GitHub Sayacına İşler):** [Linux x86_64 (`v1.0.04` .tar.gz)](https://github.com/betaguards/betaloader/releases/download/v1.0.04/betaguard-v1.0.04-linux.tar.gz) · [Linux ARM64 (`v1.0.04` .tar.gz)](https://github.com/betaguards/betaloader/releases/download/v1.0.04/betaguard-v1.0.04-linux-arm64.tar.gz) · [Windows (`v1.0.04` .zip)](https://github.com/betaguards/betaloader/releases/download/v1.0.04/betaguard-v1.0.04-windows.zip) · [Plesk Eklentisi (`v1.0.04` .zip)](https://github.com/betaguards/betaloader/releases/download/v1.0.04/betaguard-plesk-extension-v1.0.04.zip) · [BetaGuard Encoder (Windows ZIP)](https://github.com/betaguards/betaencoder/releases/download/v1.0.04/betaguard-encoder-v1.0.04-windows.zip) · [Değişiklik Günlüğü](./CHANGELOG.md)
+**Doğrudan Release İndirmeleri (GitHub Sayacına İşler):** [Linux x86_64 (`v1.0.04` .tar.gz)](https://github.com/betaguards/betaloader/releases/download/v1.0.04/betaguard-v1.0.04-linux.tar.gz) · [Linux ARM64 (`v1.0.04` .tar.gz)](https://github.com/betaguards/betaloader/releases/download/v1.0.04/betaguard-v1.0.04-linux-arm64.tar.gz) · [Windows (`v1.0.04` .zip)](https://github.com/betaguards/betaloader/releases/download/v1.0.04/betaguard-v1.0.04-windows.zip) · [Node.js 16–26+ (`v1.0.04` .tar.gz)](https://github.com/betaguards/betaloader/releases/download/v1.0.04/betaguard-v1.0.04-node.tar.gz) · [Plesk Eklentisi (`v1.0.04` .zip)](https://github.com/betaguards/betaloader/releases/download/v1.0.04/betaguard-plesk-extension-v1.0.04.zip) · [BetaGuard Encoder (Windows ZIP)](https://github.com/betaguards/betaencoder/releases/download/v1.0.04/betaguard-encoder-v1.0.04-windows.zip) · [Değişiklik Günlüğü](./CHANGELOG.md)
 
 **BetaGuard** ile korunan PHP uygulamalarını sunucuda çalıştırmak için resmi yükleyici ikilileri ve otomatik çoklu panel kurulum betikleri (`v1.0.04`).
 
 - **Desteklenen PHP Sürümleri:** `8.1`, `8.2`, `8.3`, `8.4`, `8.5` (dahili OPcache uyumlu), `8.6`
+- **Desteklenen Node.js Sürümleri:** `16`, `18`, `20`, `22`, `24`, `26+` (`node/` altında platform/mimari başına tek ABI-stable N-API v8 `.node` ikilisi — `root` gerekmez)
+- **Plesk Eklentisi (`BetaLoader`) Otomatik Güncelleme:** GitHub Releases üzerinden son loader sürümünü dinamik denetler ve PHP-FPM / `lsphp` yükleyicilerini tek tıkla günceller (`check-update` / `update`).
 - **Desteklenen Sunucu SAPI'leri:** `PHP-FPM (fpm-fcgi)`, `LiteSpeed / OpenLiteSpeed LSPHP`, `Apache FastCGI`, `CLI`, `Windows NTS` (ayrıca `8.3 TS`)
 - **Son Sürüm:** [`v1.0.04`](https://github.com/betaguards/betaloader/releases/tag/v1.0.04)
 
@@ -81,7 +83,34 @@ Parametreli kullanım (doğrudan veya çevrimdışı):
 | PHP 8.5 | `linux/betaguard_lin_8.5.so` | x86_64 | NTS |
 | PHP 8.6 | `linux/betaguard_lin_8.6.so` | x86_64 | NTS |
 
-> **Mevcut Kısıtlar:** `v1.0.04` sürümünde Linux `ARM64 (aarch64)` ve Linux `ZTS (Thread-Safe)` ikilileri henüz yer almamaktadır.
+### Linux (`ARM64 / aarch64`, `glibc >= 2.28`, NTS)
+
+| PHP Sürümü | Dosya | Mimari | Thread Safety |
+| :--- | :--- | :--- | :--- |
+| PHP 8.1 | `linux-arm64/betaguard_lin_arm64_8.1.so` | aarch64 | NTS |
+| PHP 8.2 | `linux-arm64/betaguard_lin_arm64_8.2.so` | aarch64 | NTS |
+| PHP 8.3 | `linux-arm64/betaguard_lin_arm64_8.3.so` | aarch64 | NTS |
+| PHP 8.4 | `linux-arm64/betaguard_lin_arm64_8.4.so` | aarch64 | NTS |
+| PHP 8.5 | `linux-arm64/betaguard_lin_arm64_8.5.so` | aarch64 | NTS |
+| PHP 8.6 | `linux-arm64/betaguard_lin_arm64_8.6.so` | aarch64 | NTS |
+
+> **Mevcut Kısıtlar:** Linux `ARM64 (aarch64)` ikilileri ELF64/aarch64 çapraz derleme çıktısıdır (fiziksel ARM64 donanımında çalışma zamanı testi yapılmamıştır). `v1.0.04` sürümünde Linux `ZTS (Thread-Safe)` ikilileri yer almamaktadır.
+
+### Node.js (`16–26+`, ABI-Stable N-API v8)
+
+| Platform / Mimari | Dosya | Giriş |
+| :--- | :--- | :--- |
+| Windows `x64` | `node/bin/betaguard_node_win_x64.node` | `node/index.js` (`@betaguard/loader`) |
+| Linux `x86_64` | `node/bin/betaguard_node_lin_x64.node` | `node/index.js` (`@betaguard/loader`) |
+| Linux `ARM64` | `node/bin/betaguard_node_lin_arm64.node` | `node/index.js` (`@betaguard/loader`) |
+
+Korunan Node.js / Express / NestJS / Nuxt sunucu kodlarını `root` gerektirmeden çalıştırın:
+
+```bash
+node -r @betaguard/loader server.js
+```
+
+Alternatif olarak şifresiz bir başlangıç `entry.js` dosyasında şifreli modüllerden önce `require('@betaguard/loader')` çağırabilirsiniz.
 
 ### Windows (`x64`)
 
@@ -219,10 +248,14 @@ Get-FileHash .\win\php_betaguard_win_8.4.dll -Algorithm SHA256
 ## Depo İçeriği
 
 - `linux/` — Hazır Linux `x86_64` PHP loader ikilileri (`.so`) ve `.sha256` dosyaları
+- `linux-arm64/` — Çapraz derlenmiş Linux `ARM64 (aarch64)` PHP loader ikilileri (`.so`) ve `.sha256` dosyaları
 - `win/` — Hazır Windows `x64` PHP loader ikilileri (`.dll`) ve `.sha256` dosyaları
+- `node/` — Evrensel N-API v8 Node.js 16–26+ yükleyici paketi (`index.js`, `package.json`, `bin/*.node`)
 - `install.sh` — Çoklu panel Linux otomatik kurulum / kaldırma betiği
 - `install.ps1` — Windows PowerShell otomatik kurulum / kaldırma betiği
 - `betaguard-wizard.php` — Sunucu uyumluluk ve tanı sihirbazı
+- `DOMAIN-LICENSING.md` / `DOMAIN-LICENSING-TR.md` — Adım adım domain lisanslama rehberleri
+- `CHANGELOG.md` — Sürüm notları ve değişiklik geçmişi
 - `SHA256SUMS.txt` — Ana SHA-256 doğrulama listesi
 - `LICENSE` — İkili yeniden dağıtım lisansı
 
