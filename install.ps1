@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    BetaGuard PHP Loader Automated Installer for Windows (v1.0.02).
+    BetaGuard PHP Loader Automated Installer for Windows (v1.0.03).
 .DESCRIPTION
     Installs or removes BetaGuard PHP Loader DLL binaries for PHP 8.1 - 8.6 (x64 NTS and 8.3 TS).
     Compatible with PowerShell 5.1+ and PowerShell 7+. UTF-8 (without BOM).
@@ -14,7 +14,7 @@
 [CmdletBinding()]
 param(
     [string]$Repo = "betaguards/betaloader",
-    [string]$Version = "v1.0.02",
+    [string]$Version = "v1.0.03",
     [string]$Branch = "main",
     [ValidateSet("releases", "raw")]
     [string]$Source = "releases",

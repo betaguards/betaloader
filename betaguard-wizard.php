@@ -106,7 +106,7 @@ if (PHP_VERSION_ID >= 80500) {
 
 if ($isCli) {
     echo "====================================================================\n";
-    echo " BetaGuard Sunucu Uyumluluk ve Kurulum Tanı Sihirbazı (v1.0.02)\n";
+    echo " BetaGuard Sunucu Uyumluluk ve Kurulum Tanı Sihirbazı (v1.0.03)\n";
     echo "====================================================================\n";
     foreach ($checks as [$k, $v, $status]) {
         echo sprintf(" %-26s : %-32s [%s]\n", $k, $v, $status);
