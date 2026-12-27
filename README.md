@@ -4,17 +4,17 @@
 
 > **Languages:** **English** | [Türkçe (README-TR.md)](./README-TR.md)
 
-**Direct Release Downloads (counted by GitHub):** [Linux x86_64 (`v1.0.04` .tar.gz)](https://github.com/betaguards/betaloader/releases/download/v1.0.04/betaguard-v1.0.04-linux.tar.gz) · [Linux ARM64 (`v1.0.04` .tar.gz)](https://github.com/betaguards/betaloader/releases/download/v1.0.04/betaguard-v1.0.04-linux-arm64.tar.gz) · [Windows (`v1.0.04` .zip)](https://github.com/betaguards/betaloader/releases/download/v1.0.04/betaguard-v1.0.04-windows.zip) · [Node.js 16–26+ (`v1.0.04` .tar.gz)](https://github.com/betaguards/betaloader/releases/download/v1.0.04/betaguard-v1.0.04-node.tar.gz) · [Plesk Extension (`v1.0.04` .zip)](https://github.com/betaguards/betaloader/releases/download/v1.0.04/betaguard-plesk-extension-v1.0.04.zip) · [BetaGuard Encoder (Windows ZIP)](https://github.com/betaguards/betaencoder/releases/download/v1.0.04/betaguard-encoder-v1.0.04-windows.zip) · [Changelog](./CHANGELOG.md)
+**Direct Release Downloads (counted by GitHub):** [Linux x86_64 (`v1.0.05` .tar.gz)](https://github.com/betaguards/betaloader/releases/download/v1.0.05/betaguard-v1.0.05-linux.tar.gz) · [Linux ARM64 (`v1.0.05` .tar.gz)](https://github.com/betaguards/betaloader/releases/download/v1.0.05/betaguard-v1.0.05-linux-arm64.tar.gz) · [Windows (`v1.0.05` .zip)](https://github.com/betaguards/betaloader/releases/download/v1.0.05/betaguard-v1.0.05-windows.zip) · [Node.js 16–26+ (`v1.0.05` .tar.gz)](https://github.com/betaguards/betaloader/releases/download/v1.0.05/betaguard-v1.0.05-node.tar.gz) · [Plesk Extension (`v1.0.05` .zip)](https://github.com/betaguards/betaloader/releases/download/v1.0.05/betaguard-plesk-extension-v1.0.05.zip) · [BetaGuard Encoder (Windows ZIP)](https://github.com/betaguards/betaencoder/releases/download/v1.0.05/betaguard-encoder-v1.0.05-windows.zip) · [Changelog](./CHANGELOG.md)
 
-Official runtime loader binaries and automated multi-panel installers for **BetaGuard** protected PHP applications (`v1.0.04`).
+Official runtime loader binaries and automated multi-panel installers for **BetaGuard** protected PHP applications (`v1.0.05`).
 
 - **Supported PHP Versions:** `8.1`, `8.2`, `8.3`, `8.4`, `8.5` (built-in OPcache compatible), `8.6`
 - **Supported Node.js Versions:** `16`, `18`, `20`, `22`, `24`, `26+` (single ABI-stable N-API v8 `.node` binary per OS/arch under `node/` — no root required)
 - **Plesk Extension (`BetaLoader`) Auto-Update:** Checks GitHub Releases dynamically and updates PHP-FPM / `lsphp` loaders in one click (`check-update` / `update`).
 - **Supported Server SAPIs:** `PHP-FPM (fpm-fcgi)`, `LiteSpeed / OpenLiteSpeed LSPHP`, `Apache FastCGI`, `CLI`, `Windows NTS` (plus `8.3 TS`)
-- **Latest Release:** [`v1.0.04`](https://github.com/betaguards/betaloader/releases/tag/v1.0.04)
+- **Latest Release:** [`v1.0.05`](https://github.com/betaguards/betaloader/releases/tag/v1.0.05)
 
-> **Important Note on Extension Name:** In `v1.0.04`, the compiled PHP extension name is **`betaguard`** (`betaguard_loader_version()` returns `v1.0.04`) and the Zend extension name is **`BetaGuard`**.
+> **Important Note on Extension Name:** In `v1.0.05`, the compiled PHP extension name is **`betaguard`** (`betaguard_loader_version()` returns `v1.0.05`) and the Zend extension name is **`BetaGuard`**.
 
 ---
 
@@ -41,7 +41,7 @@ Common options:
 | `--php <8.1..8.6\|all>` | Target a single PHP version (default: `all`). |
 | `--license-path <path>` | Write `betaguard.license_path="<path>"` into generated INI files. |
 | `--local-dir <dir>` | Install offline from a local directory containing `.so` files. |
-| `--version <tag\|latest>` | Release tag to download (default: `v1.0.04`). |
+| `--version <tag\|latest>` | Release tag to download (default: `v1.0.05`). |
 | `--source <releases\|raw>` | Download from GitHub Releases (default) or raw repository branch. |
 | `--no-restart` | Skip reloading PHP-FPM / LSPHP / Apache services. |
 | `--dry-run` | Preview every action without modifying files or services. |
@@ -94,7 +94,7 @@ With explicit parameters (download or offline):
 | PHP 8.5 | `linux-arm64/betaguard_lin_arm64_8.5.so` | aarch64 | NTS |
 | PHP 8.6 | `linux-arm64/betaguard_lin_arm64_8.6.so` | aarch64 | NTS |
 
-> **Current Limitations:** Linux `ARM64 (aarch64)` binaries are cross-compiled ELF64/aarch64 outputs (not runtime-tested on physical ARM64 hardware). Linux `ZTS (Thread-Safe)` binaries are not included in `v1.0.04`.
+> **Current Limitations:** Linux `ARM64 (aarch64)` binaries are cross-compiled ELF64/aarch64 outputs (not runtime-tested on physical ARM64 hardware). Linux `ZTS (Thread-Safe)` binaries are not included in `v1.0.05`.
 
 ### Node.js (`16–26+`, ABI-Stable N-API v8)
 
@@ -218,7 +218,7 @@ php -r "var_dump(extension_loaded('betaguard'), betaguard_loader_version());"
 php betaguard-wizard.php
 ```
 
-Expected version output: `v1.0.04`.
+Expected version output: `v1.0.05`.
 
 > Remember to delete `betaguard-wizard.php` from public web roots after diagnostics are complete.
 
@@ -241,7 +241,7 @@ Get-FileHash .\win\php_betaguard_win_8.4.dll -Algorithm SHA256
 - **PHP 8.5+ built-in OPcache:** OPcache is compiled into PHP core starting with PHP 8.5. Do **not** add `zend_extension=opcache.so`. The loader works alongside built-in OPcache automatically.
 - **LiteSpeed / LSPHP Detached Mode:** After updating `php.ini`, trigger a worker refresh with `/usr/local/lsws/bin/lswsctrl reload`, `touch /usr/local/lsws/admin/tmp/.lsphp_restart.txt`, or `pkill -USR2 -f lsphp`.
 - **Plesk `lsphp 8.4`:** Verify the active CLI binary path (e.g., `/opt/plesk/php/8.4/bin/php` or `/usr/local/lsws/lsphp84/bin/php`) and run `php -m` with that exact binary.
-- **Checksums mismatch / network issue:** Download `betaguard-v1.0.04-linux.tar.gz` or `betaguard-v1.0.04-windows.zip` from [Releases](https://github.com/betaguards/betaloader/releases/tag/v1.0.04) and run with `--local-dir` / `-LocalDir`.
+- **Checksums mismatch / network issue:** Download `betaguard-v1.0.05-linux.tar.gz` or `betaguard-v1.0.05-windows.zip` from [Releases](https://github.com/betaguards/betaloader/releases/tag/v1.0.05) and run with `--local-dir` / `-LocalDir`.
 
 ---
 
@@ -266,7 +266,7 @@ Get-FileHash .\win\php_betaguard_win_8.4.dll -Algorithm SHA256
 To protect and encode your PHP applications, download **BetaGuard Encoder** (includes a 7-day free trial for evaluation):
 
 - **Encoder Repository:** **[https://github.com/betaguards/betaencoder](https://github.com/betaguards/betaencoder)**
-- **Direct Download (`v1.0.04` Windows ZIP):** **[Download BetaGuard Encoder v1.0.04](https://github.com/betaguards/betaencoder/releases/download/v1.0.04/betaguard-encoder-v1.0.04-windows.zip)**
+- **Direct Download (`v1.0.05` Windows ZIP):** **[Download BetaGuard Encoder v1.0.05](https://github.com/betaguards/betaencoder/releases/download/v1.0.05/betaguard-encoder-v1.0.05-windows.zip)**
 - **All Encoder Releases:** **[https://github.com/betaguards/betaencoder/releases](https://github.com/betaguards/betaencoder/releases)**
 - **Commercial License:** **[https://betasoft.com.tr](https://betasoft.com.tr)**
 

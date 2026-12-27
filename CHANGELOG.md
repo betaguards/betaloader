@@ -3,6 +3,16 @@
 All notable changes to **BetaGuard Loader** are documented in this file.
 Versioning scheme: `v1.0.01` -> `v1.0.02` -> ... -> `v1.0.99` -> `v1.1.00`.
 
+## [v1.0.05] - 2026-12-27
+
+### Fixed
+- **PHP `bg_compile.c` plain-file stream corruption (`Class not found` / `php -l` failure):** Disk-backed PHP files are now probed via a dedicated `FILE*` handle so plain PHP scripts (`WordPress`, Laravel, custom MVC, `spl_autoload_register`, `php -l`) pass untouched to the original Zend compiler with zero stream mutation.
+- **Stream read error handling:** Fixed `bg_read_stream_all()` and stream probe loops to use signed `ssize_t` instead of `size_t`.
+- **`BetaLoader` Plesk extension:**
+  - Fixed Plesk Obsidian CSRF protection (`X-Forgery-Protection-Token` / `forgery_protection_token` + `X-Requested-With: XMLHttpRequest`) and safe JSON error handling.
+  - Switched `zend_extension=` INI directive to short `.so` filename + `plesk bin php_handler --reread` so `betaguard_lin_8.X` appears as an active toggle in **Plesk → PHP Settings → Extensions**.
+  - Updated handler listing to read **all** registered Plesk PHP handlers directly from `plesk bin php_handler --list` (including `lsphp-8.5` and legacy unsupported versions labeled clearly) with clickable links to each handler's Extensions page and per-row `Install`/`Uninstall` actions.
+
 ## [v1.0.04] - 2026-12-27
 ### Added
 - **Linux ARM64 (`aarch64`) Loaders:** Added 6 cross-compiled PHP `8.1–8.6` `aarch64-linux-gnu.2.28` loaders under `linux-arm64/` (`betaguard_lin_arm64_8.X.so`).

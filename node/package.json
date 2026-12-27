@@ -1,6 +1,6 @@
 {
   "name": "@betaguard/loader",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Universal N-API v8 runtime loader for BetaGuard protected Node.js (16-26+) applications and hybrid Vue/React backends.",
   "main": "index.js",
   "license": "MIT",
