@@ -10,7 +10,7 @@
 
 - **Desteklenen PHP Sürümleri:** `8.1`, `8.2`, `8.3`, `8.4`, `8.5` (dahili OPcache uyumlu), `8.6`
 - **Desteklenen Node.js Sürümleri:** `16`, `18`, `20`, `22`, `24`, `26+` (`node/` altında platform/mimari başına tek ABI-stable N-API v8 `.node` ikilisi — `root` gerekmez)
-- **Plesk Eklentisi (`BetaLoader`) Otomatik Güncelleme:** GitHub Releases üzerinden son loader sürümünü dinamik denetler ve PHP-FPM / `lsphp` yükleyicilerini tek tıkla günceller (`check-update` / `update`).
+- **Plesk Eklentisi (`BetaLoader`) Otomatik Güncelleme:** Özel Plesk Obsidian eklenti deposu: **[`betaguards/betaloaderplesk`](https://github.com/betaguards/betaloaderplesk)** — sunucudaki tüm kayıtlı PHP-FPM ve LiteSpeed `lsphp` işleyicilerini listeler, atomik `.so` değiştirme ile tek tıkla kurar/kaldırır, çift yüklemeyi (`php.d/99-betaguard.ini`) engeller ve GitHub Releases üzerinden güncellemeleri denetler.
 - **Desteklenen Sunucu SAPI'leri:** `PHP-FPM (fpm-fcgi)`, `LiteSpeed / OpenLiteSpeed LSPHP`, `Apache FastCGI`, `CLI`, `Windows NTS` (ayrıca `8.3 TS`)
 - **Son Sürüm:** [`v1.0.05`](https://github.com/betaguards/betaloader/releases/tag/v1.0.05)
 
@@ -46,6 +46,22 @@ Yaygın seçenekler:
 | `--no-restart` | Kurulum sonrası PHP-FPM / LSPHP / Apache servislerini yeniden yüklemez. |
 | `--dry-run` | Hiçbir dosya/servis değiştirmeden yapılacak işlemleri önizler. |
 | `--uninstall` | Kurulu `betaguard_lin_*.so` ikililerini ve INI kayıtlarını kaldırır. |
+
+### Plesk Obsidian (Tek Satır Eklenti Kurulumu)
+
+PHP-FPM ve LiteSpeed `lsphp` yükleyicilerini doğrudan Plesk panel arayüzünden yönetmek için resmi **[BetaLoader Plesk Eklentisi (`betaguards/betaloaderplesk`)](https://github.com/betaguards/betaloaderplesk)** paketini kurabilirsiniz:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/betaguards/betaloaderplesk/main/install.sh | sudo bash
+```
+
+Alternatif olarak doğrudan ZIP dosyasından kurulum:
+
+```bash
+curl -fsSL -o /tmp/betaloader-plesk.zip https://github.com/betaguards/betaloaderplesk/releases/latest/download/betaguard-plesk-extension-v1.0.05.zip
+sudo plesk bin extension --install /tmp/betaloader-plesk.zip
+rm -f /tmp/betaloader-plesk.zip
+```
 
 ### Windows (PowerShell Kurulumu)
 
@@ -241,6 +257,8 @@ Get-FileHash .\win\php_betaguard_win_8.4.dll -Algorithm SHA256
 - **PHP 8.5+ dahili OPcache:** PHP 8.5'ten itibaren OPcache çekirdeğe gömülüdür; `zend_extension=opcache.so` satırı eklemeyin. Yükleyici dahili OPcache ile otomatik uyumlu çalışır.
 - **LiteSpeed / LSPHP Detached Mode:** `php.ini` değişikliğinden sonra işçileri `/usr/local/lsws/bin/lswsctrl reload`, `touch /usr/local/lsws/admin/tmp/.lsphp_restart.txt` veya `pkill -USR2 -f lsphp` ile yenileyin.
 - **Plesk `lsphp 8.4`:** İlgili PHP ikilisini (ör. `/opt/plesk/php/8.4/bin/php` veya `/usr/local/lsws/lsphp84/bin/php`) kullanarak `php -m` çıktısını kontrol edin.
+- **Plesk Eklentisi:** **[https://github.com/betaguards/betaloaderplesk](https://github.com/betaguards/betaloaderplesk)**
+- **Masaüstü / CLI Şifreleyici:** **[https://github.com/betaguards/betaencoder](https://github.com/betaguards/betaencoder)**
 - **İndirme / Checksum sorunları:** [Releases](https://github.com/betaguards/betaloader/releases/tag/v1.0.05) sayfasından `betaguard-v1.0.05-linux.tar.gz` veya `betaguard-v1.0.05-windows.zip` arşivini indirip `--local-dir` / `-LocalDir` ile kurun.
 
 ---

@@ -10,7 +10,7 @@ Official runtime loader binaries and automated multi-panel installers for **Beta
 
 - **Supported PHP Versions:** `8.1`, `8.2`, `8.3`, `8.4`, `8.5` (built-in OPcache compatible), `8.6`
 - **Supported Node.js Versions:** `16`, `18`, `20`, `22`, `24`, `26+` (single ABI-stable N-API v8 `.node` binary per OS/arch under `node/` — no root required)
-- **Plesk Extension (`BetaLoader`) Auto-Update:** Checks GitHub Releases dynamically and updates PHP-FPM / `lsphp` loaders in one click (`check-update` / `update`).
+- **Plesk Extension (`BetaLoader`) Auto-Update:** Dedicated Plesk Obsidian extension repository: **[`betaguards/betaloaderplesk`](https://github.com/betaguards/betaloaderplesk)** — lists all registered PHP-FPM & LiteSpeed `lsphp` handlers, installs/removes per handler with atomic `.so` replacement, prevents double-loading (`php.d/99-betaguard.ini`), and checks GitHub Releases for updates in one click.
 - **Supported Server SAPIs:** `PHP-FPM (fpm-fcgi)`, `LiteSpeed / OpenLiteSpeed LSPHP`, `Apache FastCGI`, `CLI`, `Windows NTS` (plus `8.3 TS`)
 - **Latest Release:** [`v1.0.05`](https://github.com/betaguards/betaloader/releases/tag/v1.0.05)
 
@@ -46,6 +46,22 @@ Common options:
 | `--no-restart` | Skip reloading PHP-FPM / LSPHP / Apache services. |
 | `--dry-run` | Preview every action without modifying files or services. |
 | `--uninstall` | Remove installed `betaguard_lin_*.so` binaries and INI entries. |
+
+### Plesk Obsidian (One-Line Extension Install)
+
+Install the official **[BetaLoader Plesk Extension (`betaguards/betaloaderplesk`)](https://github.com/betaguards/betaloaderplesk)** to manage PHP-FPM & LiteSpeed `lsphp` loaders directly from the Plesk panel UI (zero manual `php.ini` editing):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/betaguards/betaloaderplesk/main/install.sh | sudo bash
+```
+
+Or install from the release ZIP:
+
+```bash
+curl -fsSL -o /tmp/betaloader-plesk.zip https://github.com/betaguards/betaloaderplesk/releases/latest/download/betaguard-plesk-extension-v1.0.05.zip
+sudo plesk bin extension --install /tmp/betaloader-plesk.zip
+rm -f /tmp/betaloader-plesk.zip
+```
 
 ### Windows (PowerShell Installer)
 
@@ -241,7 +257,9 @@ Get-FileHash .\win\php_betaguard_win_8.4.dll -Algorithm SHA256
 - **PHP 8.5+ built-in OPcache:** OPcache is compiled into PHP core starting with PHP 8.5. Do **not** add `zend_extension=opcache.so`. The loader works alongside built-in OPcache automatically.
 - **LiteSpeed / LSPHP Detached Mode:** After updating `php.ini`, trigger a worker refresh with `/usr/local/lsws/bin/lswsctrl reload`, `touch /usr/local/lsws/admin/tmp/.lsphp_restart.txt`, or `pkill -USR2 -f lsphp`.
 - **Plesk `lsphp 8.4`:** Verify the active CLI binary path (e.g., `/opt/plesk/php/8.4/bin/php` or `/usr/local/lsws/lsphp84/bin/php`) and run `php -m` with that exact binary.
-- **Checksums mismatch / network issue:** Download `betaguard-v1.0.05-linux.tar.gz` or `betaguard-v1.0.05-windows.zip` from [Releases](https://github.com/betaguards/betaloader/releases/tag/v1.0.05) and run with `--local-dir` / `-LocalDir`.
+- **Plesk Extension:** **[https://github.com/betaguards/betaloaderplesk](https://github.com/betaguards/betaloaderplesk)**
+- **Desktop / CLI Encoder:** **[https://github.com/betaguards/betaencoder](https://github.com/betaguards/betaencoder)**
+- **Checksum mismatch / network issue:** Download `betaguard-v1.0.05-linux.tar.gz` or `betaguard-v1.0.05-windows.zip` from [Releases](https://github.com/betaguards/betaloader/releases/tag/v1.0.05) and run with `--local-dir` / `-LocalDir`.
 
 ---
 
