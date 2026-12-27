@@ -4,7 +4,7 @@
 
 > **Languages:** **English** | [Türkçe (README-TR.md)](./README-TR.md)
 
-**Direct Release Downloads (counted by GitHub):** [Linux Archive (`v1.0.02` .tar.gz)](https://github.com/betaguards/betaloader/releases/download/v1.0.02/betaguard-v1.0.02-linux.tar.gz) · [Windows Archive (`v1.0.02` .zip)](https://github.com/betaguards/betaloader/releases/download/v1.0.02/betaguard-v1.0.02-windows.zip)
+**Direct Release Downloads (counted by GitHub):** [Linux Archive (`v1.0.02` .tar.gz)](https://github.com/betaguards/betaloader/releases/download/v1.0.02/betaguard-v1.0.02-linux.tar.gz) · [Windows Archive (`v1.0.02` .zip)](https://github.com/betaguards/betaloader/releases/download/v1.0.02/betaguard-v1.0.02-windows.zip) · [BetaGuard Encoder (Windows ZIP)](https://github.com/betaguards/betaencoder/releases/download/v1.0.02/betaguard-encoder-v1.0.02-windows.zip)
 
 Official runtime loader binaries and automated multi-panel installers for **BetaGuard** protected PHP applications (`v1.0.02`).
 
@@ -220,7 +220,12 @@ Get-FileHash .\win\php_betaguard_win_8.4.dll -Algorithm SHA256
 
 ## BetaGuard Encoder & Licensing
 
-To protect and encode your PHP applications, use **BetaGuard Encoder** (7-day free trial included for evaluation). Purchase a full license at **[https://betasoft.com.tr](https://betasoft.com.tr)**.
+To protect and encode your PHP applications, download **BetaGuard Encoder** (includes a 7-day free trial for evaluation):
+
+- **Encoder Repository:** **[https://github.com/betaguards/betaencoder](https://github.com/betaguards/betaencoder)**
+- **Direct Download (`v1.0.02` Windows ZIP):** **[Download BetaGuard Encoder v1.0.02](https://github.com/betaguards/betaencoder/releases/download/v1.0.02/betaguard-encoder-v1.0.02-windows.zip)**
+- **All Encoder Releases:** **[https://github.com/betaguards/betaencoder/releases](https://github.com/betaguards/betaencoder/releases)**
+- **Commercial License:** **[https://betasoft.com.tr](https://betasoft.com.tr)**
 
 ## License
 
