@@ -1,20 +1,16 @@
-BetaGuard PHP Loader Binary Redistribution License
-Copyright (c) 2026 BetaGuard (https://github.com/betaguards/betaloader)
+MIT License
 
-Permission is hereby granted, free of charge, to any individual or organization
-to download, install, use, and redistribute the unmodified BetaGuard PHP Loader
-runtime binaries (.so and .dll), installer scripts (install.sh, install.ps1),
-diagnostic wizard (betaguard-wizard.php), and checksum files contained in this
-repository for the sole purpose of executing BetaGuard-protected PHP applications.
+Copyright (c) 2026 BetaSoft Yazılım (https://betasoft.com.tr)
 
-Restrictions:
-1. You may not reverse engineer, decompile, disassemble, patch, or modify the
-   BetaGuard PHP Loader binary files except as permitted by applicable law.
-2. You may not misrepresent the origin of the binaries or remove copyright
-   notices and checksum integrity information when redistributing.
-3. This license applies solely to the runtime loader distribution in this
-   repository and does not grant rights to BetaGuard Encoder source code or
-   commercial licensing keys.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,

@@ -99,6 +99,7 @@ With explicit parameters (download or offline):
 
 `install.sh` automatically detects and configures:
 
+- **zPanel** ([zepanel.com](https://zepanel.com)) — `zPanel v2` (PHP-FPM / OpenLiteSpeed LSPHP / Apache)
 - **Plesk** (PHP-FPM `/opt/plesk/php/<ver>/etc/php.d/` and `lsphp8X`)
 - **cPanel / EasyApache 4** (`/opt/cpanel/ea-phpXX/`)
 - **CloudLinux** (`alt-php` `/opt/alt/phpXX/etc/php.d.all/`)
@@ -219,5 +220,5 @@ To protect and encode your PHP applications, use **BetaGuard Encoder** (7-day fr
 
 ## License
 
-See [LICENSE](./LICENSE) for redistribution and usage terms.
+MIT License — see [LICENSE](./LICENSE) for details.
 

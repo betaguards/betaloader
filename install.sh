@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # BetaGuard Linux PHP Loader Otomatik Kurulum Betiği (install.sh)
-# Desteklenen SAPI'ler: PHP-FPM (fpm-fcgi), LiteSpeed / OpenLiteSpeed LSPHP (lsphp81-86), cPanel ea-php, Plesk, CloudLinux alt-php, DirectAdmin, FastPanel, CWP, HestiaCP, ISPConfig, aaPanel
+# Desteklenen SAPI'ler: PHP-FPM (fpm-fcgi), LiteSpeed / OpenLiteSpeed LSPHP (lsphp81-86), zPanel (zepanel.com), cPanel ea-php, Plesk, CloudLinux alt-php, DirectAdmin, FastPanel, CWP, HestiaCP, ISPConfig, aaPanel
 # Desteklenen PHP sürümleri: 8.1, 8.2, 8.3, 8.4, 8.5 (dahili OPcache uyumlu), 8.6 (x86_64, glibc >= 2.28)
 # UTF-8 (BOM'suz), LF satır sonu.
 
@@ -214,6 +214,9 @@ discover_php_binaries() {
   for v in 8.1 8.2 8.3 8.4 8.5 8.6; do
     add_php_bin "/usr/bin/php${v}"
     add_php_bin "/opt/plesk/php/${v}/bin/php"
+    # zPanel (zepanel.com)
+    add_php_bin "/opt/zepanel/php/${v}/bin/php"
+    add_php_bin "/usr/local/zepanel/php/${v}/bin/php"
     s="${v/./}"
     # LiteSpeed / OpenLiteSpeed LSPHP
     add_php_bin "/usr/local/lsws/lsphp${s}/bin/php"
@@ -255,6 +258,13 @@ collect_ini_targets() {
   # Plesk
   if [[ -d "/opt/plesk/php/${mm}/etc/php.d" ]]; then
     printf '%s\n' "/opt/plesk/php/${mm}/etc/php.d/99-betaguard.ini"
+  fi
+  # zPanel (zepanel.com)
+  if [[ -d "/opt/zepanel/php/${mm}/etc/php.d" ]]; then
+    printf '%s\n' "/opt/zepanel/php/${mm}/etc/php.d/99-betaguard.ini"
+  fi
+  if [[ -d "/usr/local/zepanel/php/${mm}/etc/php.d" ]]; then
+    printf '%s\n' "/usr/local/zepanel/php/${mm}/etc/php.d/99-betaguard.ini"
   fi
   # LiteSpeed / Plesk LSPHP
   if [[ -d "/usr/local/lsws/lsphp${s}/etc/php.d" ]]; then

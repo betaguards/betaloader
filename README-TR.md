@@ -99,6 +99,7 @@ Parametreli kullanım (doğrudan veya çevrimdışı):
 
 `install.sh` şu ortamları otomatik algılar ve yapılandırır:
 
+- **zPanel** ([zepanel.com](https://zepanel.com)) — `zPanel v2` (PHP-FPM / OpenLiteSpeed LSPHP / Apache)
 - **Plesk** (PHP-FPM `/opt/plesk/php/<sürüm>/etc/php.d/` ve `lsphp8X`)
 - **cPanel / EasyApache 4** (`/opt/cpanel/ea-phpXX/`)
 - **CloudLinux** (`alt-php` `/opt/alt/phpXX/etc/php.d.all/`)
@@ -219,4 +220,5 @@ PHP projelerinizi şifrelemek ve korumak için **BetaGuard Encoder** uygulaması
 
 ## Lisans
 
-Yeniden dağıtım ve kullanım koşulları için [LICENSE](./LICENSE) dosyasına bakın.
+MIT Lisansı — ayrıntılar için [LICENSE](./LICENSE) dosyasına bakın.
+
