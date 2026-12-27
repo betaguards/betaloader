@@ -1,5 +1,7 @@
 # BetaGuard PHP Loader
 
+> **Languages:** **English** | [Türkçe (README-TR.md)](./README-TR.md)
+
 Official runtime loader binaries and automated multi-panel installers for **BetaGuard** protected PHP applications (`v1.0.01`).
 
 - **Supported PHP Versions:** `8.1`, `8.2`, `8.3`, `8.4`, `8.5` (built-in OPcache compatible), `8.6`
@@ -211,6 +213,11 @@ Get-FileHash .\win\php_betaguard_win_8.4.dll -Algorithm SHA256
 
 ---
 
+## BetaGuard Encoder & Licensing
+
+To protect and encode your PHP applications, use **BetaGuard Encoder** (7-day free trial included for evaluation). Purchase a full license at **[https://betasoft.com.tr](https://betasoft.com.tr)**.
+
 ## License
 
 See [LICENSE](./LICENSE) for redistribution and usage terms.
+
