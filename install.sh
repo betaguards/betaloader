@@ -10,7 +10,7 @@ set -euo pipefail
 # GitHub / Dağıtım Yapılandırması (tek yerden düzenleyin veya env/bayrak ile geçin)
 # ==============================================================================
 BETAGUARD_GITHUB_REPO="${BETAGUARD_GITHUB_REPO:-betaguards/betaloader}"
-BETAGUARD_VERSION="${BETAGUARD_VERSION:-v1.0.01}"
+BETAGUARD_VERSION="${BETAGUARD_VERSION:-v1.0.02}"
 BETAGUARD_BRANCH="${BETAGUARD_BRANCH:-main}"
 BETAGUARD_SOURCE="${BETAGUARD_SOURCE:-releases}"   # releases | raw
 BETAGUARD_BASE_URL="${BETAGUARD_BASE_URL:-}"       # Özel HTTP/HTTPS dizin URL'si

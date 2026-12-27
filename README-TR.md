@@ -2,15 +2,19 @@
 
 [![Sürüm](https://img.shields.io/github/v/release/betaguards/betaloader?label=S%C3%BCr%C3%BCm&style=flat-square&color=2563eb)](https://github.com/betaguards/betaloader/releases) [![İndirme](https://img.shields.io/github/downloads/betaguards/betaloader/total?label=%C4%B0ndirme&style=flat-square&color=16a34a)](https://github.com/betaguards/betaloader/releases) [![PHP](https://img.shields.io/badge/PHP-8.1--8.6-777bb4?style=flat-square&logo=php&logoColor=white)](https://github.com/betaguards/betaloader/releases) [![Platform](https://img.shields.io/badge/Platform-Linux%20%26%20Windows-0ea5e9?style=flat-square)](https://github.com/betaguards/betaloader/releases) [![Yıldız](https://img.shields.io/github/stars/betaguards/betaloader?label=Y%C4%B1ld%C4%B1z&style=flat-square&color=f59e0b)](https://github.com/betaguards/betaloader/stargazers) [![Lisans: MIT](https://img.shields.io/badge/Lisans-MIT-yellow.svg?style=flat-square)](./LICENSE)
 
+[![Sürüm](https://img.shields.io/github/v/release/betaguards/betaloader?label=S%C3%BCr%C3%BCm&style=flat-square&color=2563eb)](https://github.com/betaguards/betaloader/releases) [![İndirme](https://img.shields.io/github/downloads/betaguards/betaloader/total?label=%C4%B0ndirme&style=flat-square&color=16a34a)](https://github.com/betaguards/betaloader/releases) [![PHP](https://img.shields.io/badge/PHP-8.1--8.6-777bb4?style=flat-square&logo=php&logoColor=white)](https://github.com/betaguards/betaloader/releases) [![Platform](https://img.shields.io/badge/Platform-Linux%20%26%20Windows-0ea5e9?style=flat-square)](https://github.com/betaguards/betaloader/releases) [![Yıldız](https://img.shields.io/github/stars/betaguards/betaloader?label=Y%C4%B1ld%C4%B1z&style=flat-square&color=f59e0b)](https://github.com/betaguards/betaloader/stargazers) [![Lisans: MIT](https://img.shields.io/badge/Lisans-MIT-yellow.svg?style=flat-square)](./LICENSE)
+
 > **Diller:** [English (README.md)](./README.md) | **Türkçe**
 
-**BetaGuard** ile korunan PHP uygulamalarını sunucuda çalıştırmak için resmi yükleyici ikilileri ve otomatik çoklu panel kurulum betikleri (`v1.0.01`).
+**Doğrudan Release İndirmeleri (GitHub Sayacına İşler):** [Linux Arşivi (`v1.0.02` .tar.gz)](https://github.com/betaguards/betaloader/releases/download/v1.0.02/betaguard-v1.0.02-linux.tar.gz) · [Windows Arşivi (`v1.0.02` .zip)](https://github.com/betaguards/betaloader/releases/download/v1.0.02/betaguard-v1.0.02-windows.zip)
+
+**BetaGuard** ile korunan PHP uygulamalarını sunucuda çalıştırmak için resmi yükleyici ikilileri ve otomatik çoklu panel kurulum betikleri (`v1.0.02`).
 
 - **Desteklenen PHP Sürümleri:** `8.1`, `8.2`, `8.3`, `8.4`, `8.5` (dahili OPcache uyumlu), `8.6`
 - **Desteklenen Sunucu SAPI'leri:** `PHP-FPM (fpm-fcgi)`, `LiteSpeed / OpenLiteSpeed LSPHP`, `Apache FastCGI`, `CLI`, `Windows NTS` (ayrıca `8.3 TS`)
-- **Son Sürüm:** [`v1.0.01`](https://github.com/betaguards/betaloader/releases/tag/v1.0.01)
+- **Son Sürüm:** [`v1.0.02`](https://github.com/betaguards/betaloader/releases/tag/v1.0.02)
 
-> **Uzantı Adı Notu:** `v1.0.01` sürümünde derlenen PHP uzantı adı **`betaguard`** (`betaguard_loader_version()` çıktısı `v1.0.01`) ve Zend uzantı adı **`BetaGuard`** şeklindedir.
+> **Uzantı Adı Notu:** `v1.0.02` sürümünde derlenen PHP uzantı adı **`betaguard`** (`betaguard_loader_version()` çıktısı `v1.0.02`) ve Zend uzantı adı **`BetaGuard`** şeklindedir.
 
 ---
 
@@ -37,7 +41,7 @@ Yaygın seçenekler:
 | `--php <8.1..8.6\|all>` | Yalnız belirtilen PHP sürümüne kurar (varsayılan: `all`). |
 | `--license-path <yol>` | Oluşturulan INI dosyalarına `betaguard.license_path="<yol>"` yazar. |
 | `--local-dir <dizin>` | İndirme yapmadan yerel dizindeki `.so` dosyalarıyla çevrimdışı kurar. |
-| `--version <etiket\|latest>` | İndirilecek sürüm etiketi (varsayılan: `v1.0.01`). |
+| `--version <etiket\|latest>` | İndirilecek sürüm etiketi (varsayılan: `v1.0.02`). |
 | `--source <releases\|raw>` | GitHub Releases (varsayılan) veya raw dal kaynağını kullanır. |
 | `--no-restart` | Kurulum sonrası PHP-FPM / LSPHP / Apache servislerini yeniden yüklemez. |
 | `--dry-run` | Hiçbir dosya/servis değiştirmeden yapılacak işlemleri önizler. |
@@ -79,7 +83,7 @@ Parametreli kullanım (doğrudan veya çevrimdışı):
 | PHP 8.5 | `linux/betaguard_lin_8.5.so` | x86_64 | NTS |
 | PHP 8.6 | `linux/betaguard_lin_8.6.so` | x86_64 | NTS |
 
-> **Mevcut Kısıtlar:** `v1.0.01` sürümünde Linux `ARM64 (aarch64)` ve Linux `ZTS (Thread-Safe)` ikilileri henüz yer almamaktadır.
+> **Mevcut Kısıtlar:** `v1.0.02` sürümünde Linux `ARM64 (aarch64)` ve Linux `ZTS (Thread-Safe)` ikilileri henüz yer almamaktadır.
 
 ### Windows (`x64`)
 
@@ -177,7 +181,7 @@ php -r "var_dump(extension_loaded('betaguard'), betaguard_loader_version());"
 php betaguard-wizard.php
 ```
 
-Beklenen sürüm çıktısı: `v1.0.01`.
+Beklenen sürüm çıktısı: `v1.0.02`.
 
 > Tanı işlemi bittikten sonra güvenlik için `betaguard-wizard.php` dosyasını web kök dizininden silin.
 
@@ -200,7 +204,7 @@ Get-FileHash .\win\php_betaguard_win_8.4.dll -Algorithm SHA256
 - **PHP 8.5+ dahili OPcache:** PHP 8.5'ten itibaren OPcache çekirdeğe gömülüdür; `zend_extension=opcache.so` satırı eklemeyin. Yükleyici dahili OPcache ile otomatik uyumlu çalışır.
 - **LiteSpeed / LSPHP Detached Mode:** `php.ini` değişikliğinden sonra işçileri `/usr/local/lsws/bin/lswsctrl reload`, `touch /usr/local/lsws/admin/tmp/.lsphp_restart.txt` veya `pkill -USR2 -f lsphp` ile yenileyin.
 - **Plesk `lsphp 8.4`:** İlgili PHP ikilisini (ör. `/opt/plesk/php/8.4/bin/php` veya `/usr/local/lsws/lsphp84/bin/php`) kullanarak `php -m` çıktısını kontrol edin.
-- **İndirme / Checksum sorunları:** [Releases](https://github.com/betaguards/betaloader/releases/tag/v1.0.01) sayfasından `betaguard-v1.0.01-linux.tar.gz` veya `betaguard-v1.0.01-windows.zip` arşivini indirip `--local-dir` / `-LocalDir` ile kurun.
+- **İndirme / Checksum sorunları:** [Releases](https://github.com/betaguards/betaloader/releases/tag/v1.0.02) sayfasından `betaguard-v1.0.02-linux.tar.gz` veya `betaguard-v1.0.02-windows.zip` arşivini indirip `--local-dir` / `-LocalDir` ile kurun.
 
 ---
 

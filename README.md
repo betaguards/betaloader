@@ -2,15 +2,19 @@
 
 [![Release](https://img.shields.io/github/v/release/betaguards/betaloader?style=flat-square&color=2563eb)](https://github.com/betaguards/betaloader/releases) [![Downloads](https://img.shields.io/github/downloads/betaguards/betaloader/total?style=flat-square&color=16a34a)](https://github.com/betaguards/betaloader/releases) [![PHP](https://img.shields.io/badge/PHP-8.1--8.6-777bb4?style=flat-square&logo=php&logoColor=white)](https://github.com/betaguards/betaloader/releases) [![Platform](https://img.shields.io/badge/Platform-Linux%20%26%20Windows-0ea5e9?style=flat-square)](https://github.com/betaguards/betaloader/releases) [![Stars](https://img.shields.io/github/stars/betaguards/betaloader?style=flat-square&color=f59e0b)](https://github.com/betaguards/betaloader/stargazers) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
 
+[![Release](https://img.shields.io/github/v/release/betaguards/betaloader?style=flat-square&color=2563eb)](https://github.com/betaguards/betaloader/releases) [![Downloads](https://img.shields.io/github/downloads/betaguards/betaloader/total?style=flat-square&color=16a34a)](https://github.com/betaguards/betaloader/releases) [![PHP](https://img.shields.io/badge/PHP-8.1--8.6-777bb4?style=flat-square&logo=php&logoColor=white)](https://github.com/betaguards/betaloader/releases) [![Platform](https://img.shields.io/badge/Platform-Linux%20%26%20Windows-0ea5e9?style=flat-square)](https://github.com/betaguards/betaloader/releases) [![Stars](https://img.shields.io/github/stars/betaguards/betaloader?style=flat-square&color=f59e0b)](https://github.com/betaguards/betaloader/stargazers) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
+
 > **Languages:** **English** | [Türkçe (README-TR.md)](./README-TR.md)
 
-Official runtime loader binaries and automated multi-panel installers for **BetaGuard** protected PHP applications (`v1.0.01`).
+**Direct Release Downloads (counted by GitHub):** [Linux Archive (`v1.0.02` .tar.gz)](https://github.com/betaguards/betaloader/releases/download/v1.0.02/betaguard-v1.0.02-linux.tar.gz) · [Windows Archive (`v1.0.02` .zip)](https://github.com/betaguards/betaloader/releases/download/v1.0.02/betaguard-v1.0.02-windows.zip)
+
+Official runtime loader binaries and automated multi-panel installers for **BetaGuard** protected PHP applications (`v1.0.02`).
 
 - **Supported PHP Versions:** `8.1`, `8.2`, `8.3`, `8.4`, `8.5` (built-in OPcache compatible), `8.6`
 - **Supported Server SAPIs:** `PHP-FPM (fpm-fcgi)`, `LiteSpeed / OpenLiteSpeed LSPHP`, `Apache FastCGI`, `CLI`, `Windows NTS` (plus `8.3 TS`)
-- **Latest Release:** [`v1.0.01`](https://github.com/betaguards/betaloader/releases/tag/v1.0.01)
+- **Latest Release:** [`v1.0.02`](https://github.com/betaguards/betaloader/releases/tag/v1.0.02)
 
-> **Important Note on Extension Name:** In `v1.0.01`, the compiled PHP extension name is **`betaguard`** (`betaguard_loader_version()` returns `v1.0.01`) and the Zend extension name is **`BetaGuard`**.
+> **Important Note on Extension Name:** In `v1.0.02`, the compiled PHP extension name is **`betaguard`** (`betaguard_loader_version()` returns `v1.0.02`) and the Zend extension name is **`BetaGuard`**.
 
 ---
 
@@ -37,7 +41,7 @@ Common options:
 | `--php <8.1..8.6\|all>` | Target a single PHP version (default: `all`). |
 | `--license-path <path>` | Write `betaguard.license_path="<path>"` into generated INI files. |
 | `--local-dir <dir>` | Install offline from a local directory containing `.so` files. |
-| `--version <tag\|latest>` | Release tag to download (default: `v1.0.01`). |
+| `--version <tag\|latest>` | Release tag to download (default: `v1.0.02`). |
 | `--source <releases\|raw>` | Download from GitHub Releases (default) or raw repository branch. |
 | `--no-restart` | Skip reloading PHP-FPM / LSPHP / Apache services. |
 | `--dry-run` | Preview every action without modifying files or services. |
@@ -79,7 +83,7 @@ With explicit parameters (download or offline):
 | PHP 8.5 | `linux/betaguard_lin_8.5.so` | x86_64 | NTS |
 | PHP 8.6 | `linux/betaguard_lin_8.6.so` | x86_64 | NTS |
 
-> **Current Limitations:** Linux `ARM64 (aarch64)` and Linux `ZTS (Thread-Safe)` binaries are not included in `v1.0.01`.
+> **Current Limitations:** Linux `ARM64 (aarch64)` and Linux `ZTS (Thread-Safe)` binaries are not included in `v1.0.02`.
 
 ### Windows (`x64`)
 
@@ -177,7 +181,7 @@ php -r "var_dump(extension_loaded('betaguard'), betaguard_loader_version());"
 php betaguard-wizard.php
 ```
 
-Expected version output: `v1.0.01`.
+Expected version output: `v1.0.02`.
 
 > Remember to delete `betaguard-wizard.php` from public web roots after diagnostics are complete.
 
@@ -200,7 +204,7 @@ Get-FileHash .\win\php_betaguard_win_8.4.dll -Algorithm SHA256
 - **PHP 8.5+ built-in OPcache:** OPcache is compiled into PHP core starting with PHP 8.5. Do **not** add `zend_extension=opcache.so`. The loader works alongside built-in OPcache automatically.
 - **LiteSpeed / LSPHP Detached Mode:** After updating `php.ini`, trigger a worker refresh with `/usr/local/lsws/bin/lswsctrl reload`, `touch /usr/local/lsws/admin/tmp/.lsphp_restart.txt`, or `pkill -USR2 -f lsphp`.
 - **Plesk `lsphp 8.4`:** Verify the active CLI binary path (e.g., `/opt/plesk/php/8.4/bin/php` or `/usr/local/lsws/lsphp84/bin/php`) and run `php -m` with that exact binary.
-- **Checksums mismatch / network issue:** Download `betaguard-v1.0.01-linux.tar.gz` or `betaguard-v1.0.01-windows.zip` from [Releases](https://github.com/betaguards/betaloader/releases/tag/v1.0.01) and run with `--local-dir` / `-LocalDir`.
+- **Checksums mismatch / network issue:** Download `betaguard-v1.0.02-linux.tar.gz` or `betaguard-v1.0.02-windows.zip` from [Releases](https://github.com/betaguards/betaloader/releases/tag/v1.0.02) and run with `--local-dir` / `-LocalDir`.
 
 ---
 
