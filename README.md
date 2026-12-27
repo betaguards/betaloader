@@ -1,0 +1,216 @@
+# BetaGuard PHP Loader
+
+Official runtime loader binaries and automated multi-panel installers for **BetaGuard** protected PHP applications (`v1.0.01`).
+
+- **Supported PHP Versions:** `8.1`, `8.2`, `8.3`, `8.4`, `8.5` (built-in OPcache compatible), `8.6`
+- **Supported Server SAPIs:** `PHP-FPM (fpm-fcgi)`, `LiteSpeed / OpenLiteSpeed LSPHP`, `Apache FastCGI`, `CLI`, `Windows NTS` (plus `8.3 TS`)
+- **Latest Release:** [`v1.0.01`](https://github.com/betaguards/betaloader/releases/tag/v1.0.01)
+
+> **Important Note on Extension Name:** In `v1.0.01`, the compiled PHP extension name is **`betaguard`** (`betaguard_loader_version()` returns `v1.0.01`) and the Zend extension name is **`BetaGuard`**.
+
+---
+
+## Quick Install
+
+### Linux (One-Line Installer)
+
+Automatically detects installed PHP versions, writes panel-specific `.ini` files, verifies SHA-256 checksums, and gracefully reloads PHP-FPM / LSPHP / Apache:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/betaguards/betaloader/main/install.sh | sudo bash
+```
+
+Install for a specific PHP version (for example, Plesk `lsphp 8.4`):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/betaguards/betaloader/main/install.sh | sudo bash -s -- --php 8.4
+```
+
+Common options:
+
+| Option | Description |
+| :--- | :--- |
+| `--php <8.1..8.6\|all>` | Target a single PHP version (default: `all`). |
+| `--license-path <path>` | Write `betaguard.license_path="<path>"` into generated INI files. |
+| `--local-dir <dir>` | Install offline from a local directory containing `.so` files. |
+| `--version <tag\|latest>` | Release tag to download (default: `v1.0.01`). |
+| `--source <releases\|raw>` | Download from GitHub Releases (default) or raw repository branch. |
+| `--no-restart` | Skip reloading PHP-FPM / LSPHP / Apache services. |
+| `--dry-run` | Preview every action without modifying files or services. |
+| `--uninstall` | Remove installed `betaguard_lin_*.so` binaries and INI entries. |
+
+### Windows (PowerShell Installer)
+
+Run in PowerShell (5.1+ or 7+):
+
+```powershell
+irm https://raw.githubusercontent.com/betaguards/betaloader/main/install.ps1 | iex
+```
+
+With explicit parameters (download or offline):
+
+```powershell
+# Preview against a specific PHP binary using local DLLs
+.\install.ps1 -PhpBin "C:\php\php.exe" -LocalDir ".\win" -DryRun
+
+# Install with a license path
+.\install.ps1 -PhpBin "C:\php\php.exe" -LicensePath "C:\app\betaguard.lic"
+
+# Uninstall
+.\install.ps1 -Uninstall
+```
+
+---
+
+## Supported Platforms & Loader Matrix
+
+### Linux (`x86_64`, `glibc >= 2.28`, NTS)
+
+| PHP Version | Binary | Architecture | Thread Safety |
+| :--- | :--- | :--- | :--- |
+| PHP 8.1 | `linux/betaguard_lin_8.1.so` | x86_64 | NTS |
+| PHP 8.2 | `linux/betaguard_lin_8.2.so` | x86_64 | NTS |
+| PHP 8.3 | `linux/betaguard_lin_8.3.so` | x86_64 | NTS |
+| PHP 8.4 | `linux/betaguard_lin_8.4.so` | x86_64 | NTS |
+| PHP 8.5 | `linux/betaguard_lin_8.5.so` | x86_64 | NTS |
+| PHP 8.6 | `linux/betaguard_lin_8.6.so` | x86_64 | NTS |
+
+> **Current Limitations:** Linux `ARM64 (aarch64)` and Linux `ZTS (Thread-Safe)` binaries are not included in `v1.0.01`.
+
+### Windows (`x64`)
+
+| PHP Version | Binary | Architecture | Thread Safety |
+| :--- | :--- | :--- | :--- |
+| PHP 8.1 | `win/php_betaguard_win_8.1.dll` | x64 | NTS |
+| PHP 8.2 | `win/php_betaguard_win_8.2.dll` | x64 | NTS |
+| PHP 8.3 | `win/php_betaguard_win_8.3.dll` | x64 | NTS |
+| PHP 8.3 | `win/php_betaguard_win_8.3_ts.dll` | x64 | TS |
+| PHP 8.4 | `win/php_betaguard_win_8.4.dll` | x64 | NTS |
+| PHP 8.5 | `win/php_betaguard_win_8.5.dll` | x64 | NTS |
+| PHP 8.6 | `win/php_betaguard_win_8.6.dll` | x64 | NTS |
+
+> **MSVC Runtime Note:** Windows DLLs are built with Visual Studio 2022 (`v143` / `vcruntime140`). On Windows hosts, ensure the Microsoft Visual C++ 2015–2022 Redistributable (x64) is installed.
+
+---
+
+## Supported Control Panels & Web Servers
+
+`install.sh` automatically detects and configures:
+
+- **Plesk** (PHP-FPM `/opt/plesk/php/<ver>/etc/php.d/` and `lsphp8X`)
+- **cPanel / EasyApache 4** (`/opt/cpanel/ea-phpXX/`)
+- **CloudLinux** (`alt-php` `/opt/alt/phpXX/etc/php.d.all/`)
+- **LiteSpeed / OpenLiteSpeed / CyberPanel** (`/usr/local/lsws/lsphpXX/`)
+- **DirectAdmin** (`/usr/local/phpXX/lib/php.conf.d/`)
+- **aaPanel / BT Panel** (`/www/server/php/XX/`)
+- **FastPanel / CWP / HestiaCP / ISPConfig** (via system/custom PHP scan paths)
+- **Standalone Nginx + PHP-FPM & Apache** (`/etc/php/<ver>/{fpm,apache2,litespeed}/conf.d/`)
+- **Empty `scan_dir` fallback:** safely writes an idempotent `; BEGIN BetaGuard Loader` ... `; END BetaGuard Loader` block directly into the loaded `php.ini`.
+- **Windows:** IIS (FastCGI), ProLocal, XAMPP, Laragon, WAMP64, and standalone PHP installations.
+
+---
+
+## Manual Installation
+
+### Linux
+
+1. Find your PHP extension directory and INI scan directory:
+   ```bash
+   php -i | grep -E "extension_dir|Scan this dir"
+   ```
+2. Copy the matching `.so` file into `extension_dir` (mode `0755`):
+   ```bash
+   sudo cp linux/betaguard_lin_8.4.so /path/to/extension_dir/
+   sudo chmod 0755 /path/to/extension_dir/betaguard_lin_8.4.so
+   ```
+3. Create `99-betaguard.ini` inside the `conf.d` / `php.d` directory (or append to `php.ini`):
+   ```ini
+   extension=betaguard_lin_8.4.so
+   betaguard.enable=1
+   ; Optional license file path:
+   ; betaguard.license_path="/path/to/betaguard.lic"
+   ```
+   *(Hybrid `zend_extension=betaguard_lin_8.4.so` is also supported; when loaded as `zend_extension`, BetaGuard appears under both `[Zend Modules]` and `[PHP Modules]` in `php -m` and in `php -v`.)*
+4. Reload your PHP handler:
+   ```bash
+   sudo systemctl reload php8.4-fpm        # Standard Debian/Ubuntu PHP-FPM
+   sudo systemctl reload plesk-php84-fpm   # Plesk PHP-FPM
+   sudo /usr/local/lsws/bin/lswsctrl reload # LiteSpeed / OpenLiteSpeed
+   sudo systemctl reload apache2           # Apache FastCGI (graceful)
+   ```
+
+### Windows
+
+1. Copy the matching DLL from `win\` into your PHP `ext\` directory.
+2. Add the following to `php.ini`:
+   ```ini
+   extension=php_betaguard_win_8.4.dll
+   betaguard.enable=1
+   ; Optional license file path:
+   ; betaguard.license_path="C:\path\to\betaguard.lic"
+   ```
+3. Restart Apache, IIS, Nginx PHP-CGI workers, or your local stack.
+
+### INI Directives
+
+| Directive | Default | Description |
+| :--- | :--- | :--- |
+| `betaguard.enable` | `1` | Enable (`1`) or disable (`0`) the BetaGuard runtime loader. |
+| `betaguard.license_path` | `""` | Absolute path to the `.lic` license file (recommended for PHP-FPM/LSPHP where `clear_env=yes`). |
+| `betaguard.block_debuggers` | `1` | Block attached debuggers/introspection extensions (`xdebug`, `vld`, `uopz`, `runkit7`, `phpdbg`). |
+| `betaguard.strict_preload` | `0` | Strict `LD_PRELOAD` check (`0` recommended for CloudLinux CageFS / LVE compatibility). |
+
+---
+
+## Verification & Diagnostics
+
+Run the built-in checks after installation:
+
+```bash
+php -m | grep -i betaguard
+php -r "var_dump(extension_loaded('betaguard'), betaguard_loader_version());"
+php betaguard-wizard.php
+```
+
+Expected version output: `v1.0.01`.
+
+> Remember to delete `betaguard-wizard.php` from public web roots after diagnostics are complete.
+
+### SHA-256 Checksum Verification
+
+Linux:
+```bash
+sha256sum -c SHA256SUMS.txt
+```
+
+Windows (PowerShell):
+```powershell
+Get-FileHash .\win\php_betaguard_win_8.4.dll -Algorithm SHA256
+```
+
+---
+
+## Troubleshooting
+
+- **PHP 8.5+ built-in OPcache:** OPcache is compiled into PHP core starting with PHP 8.5. Do **not** add `zend_extension=opcache.so`. The loader works alongside built-in OPcache automatically.
+- **LiteSpeed / LSPHP Detached Mode:** After updating `php.ini`, trigger a worker refresh with `/usr/local/lsws/bin/lswsctrl reload`, `touch /usr/local/lsws/admin/tmp/.lsphp_restart.txt`, or `pkill -USR2 -f lsphp`.
+- **Plesk `lsphp 8.4`:** Verify the active CLI binary path (e.g., `/opt/plesk/php/8.4/bin/php` or `/usr/local/lsws/lsphp84/bin/php`) and run `php -m` with that exact binary.
+- **Checksums mismatch / network issue:** Download `betaguard-v1.0.01-linux.tar.gz` or `betaguard-v1.0.01-windows.zip` from [Releases](https://github.com/betaguards/betaloader/releases/tag/v1.0.01) and run with `--local-dir` / `-LocalDir`.
+
+---
+
+## Repository Contents
+
+- `linux/` — Prebuilt Linux `x86_64` PHP loader binaries (`.so`) and `.sha256` sidecars
+- `win/` — Prebuilt Windows `x64` PHP loader binaries (`.dll`) and `.sha256` sidecars
+- `install.sh` — Multi-panel Linux automated installer / uninstaller
+- `install.ps1` — Windows PowerShell automated installer / uninstaller
+- `betaguard-wizard.php` — Server compatibility and diagnostic wizard
+- `SHA256SUMS.txt` — Master SHA-256 checksum manifest
+- `LICENSE` — Binary redistribution license
+
+---
+
+## License
+
+See [LICENSE](./LICENSE) for redistribution and usage terms.
