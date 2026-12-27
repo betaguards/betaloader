@@ -4,15 +4,15 @@
 
 > **Diller:** [English (README.md)](./README.md) | **Türkçe**
 
-**Doğrudan Release İndirmeleri (GitHub Sayacına İşler):** [Linux Arşivi (`v1.0.03` .tar.gz)](https://github.com/betaguards/betaloader/releases/download/v1.0.03/betaguard-v1.0.03-linux.tar.gz) · [Windows Arşivi (`v1.0.03` .zip)](https://github.com/betaguards/betaloader/releases/download/v1.0.03/betaguard-v1.0.03-windows.zip) · [BetaGuard Encoder (Windows ZIP)](https://github.com/betaguards/betaencoder/releases/download/v1.0.03/betaguard-encoder-v1.0.03-windows.zip)
+**Doğrudan Release İndirmeleri (GitHub Sayacına İşler):** [Linux x86_64 (`v1.0.04` .tar.gz)](https://github.com/betaguards/betaloader/releases/download/v1.0.04/betaguard-v1.0.04-linux.tar.gz) · [Linux ARM64 (`v1.0.04` .tar.gz)](https://github.com/betaguards/betaloader/releases/download/v1.0.04/betaguard-v1.0.04-linux-arm64.tar.gz) · [Windows (`v1.0.04` .zip)](https://github.com/betaguards/betaloader/releases/download/v1.0.04/betaguard-v1.0.04-windows.zip) · [Plesk Eklentisi (`v1.0.04` .zip)](https://github.com/betaguards/betaloader/releases/download/v1.0.04/betaguard-plesk-extension-v1.0.04.zip) · [BetaGuard Encoder (Windows ZIP)](https://github.com/betaguards/betaencoder/releases/download/v1.0.04/betaguard-encoder-v1.0.04-windows.zip) · [Değişiklik Günlüğü](./CHANGELOG.md)
 
-**BetaGuard** ile korunan PHP uygulamalarını sunucuda çalıştırmak için resmi yükleyici ikilileri ve otomatik çoklu panel kurulum betikleri (`v1.0.03`).
+**BetaGuard** ile korunan PHP uygulamalarını sunucuda çalıştırmak için resmi yükleyici ikilileri ve otomatik çoklu panel kurulum betikleri (`v1.0.04`).
 
 - **Desteklenen PHP Sürümleri:** `8.1`, `8.2`, `8.3`, `8.4`, `8.5` (dahili OPcache uyumlu), `8.6`
 - **Desteklenen Sunucu SAPI'leri:** `PHP-FPM (fpm-fcgi)`, `LiteSpeed / OpenLiteSpeed LSPHP`, `Apache FastCGI`, `CLI`, `Windows NTS` (ayrıca `8.3 TS`)
-- **Son Sürüm:** [`v1.0.03`](https://github.com/betaguards/betaloader/releases/tag/v1.0.03)
+- **Son Sürüm:** [`v1.0.04`](https://github.com/betaguards/betaloader/releases/tag/v1.0.04)
 
-> **Uzantı Adı Notu:** `v1.0.03` sürümünde derlenen PHP uzantı adı **`betaguard`** (`betaguard_loader_version()` çıktısı `v1.0.03`) ve Zend uzantı adı **`BetaGuard`** şeklindedir.
+> **Uzantı Adı Notu:** `v1.0.04` sürümünde derlenen PHP uzantı adı **`betaguard`** (`betaguard_loader_version()` çıktısı `v1.0.04`) ve Zend uzantı adı **`BetaGuard`** şeklindedir.
 
 ---
 
@@ -39,7 +39,7 @@ Yaygın seçenekler:
 | `--php <8.1..8.6\|all>` | Yalnız belirtilen PHP sürümüne kurar (varsayılan: `all`). |
 | `--license-path <yol>` | Oluşturulan INI dosyalarına `betaguard.license_path="<yol>"` yazar. |
 | `--local-dir <dizin>` | İndirme yapmadan yerel dizindeki `.so` dosyalarıyla çevrimdışı kurar. |
-| `--version <etiket\|latest>` | İndirilecek sürüm etiketi (varsayılan: `v1.0.03`). |
+| `--version <etiket\|latest>` | İndirilecek sürüm etiketi (varsayılan: `v1.0.04`). |
 | `--source <releases\|raw>` | GitHub Releases (varsayılan) veya raw dal kaynağını kullanır. |
 | `--no-restart` | Kurulum sonrası PHP-FPM / LSPHP / Apache servislerini yeniden yüklemez. |
 | `--dry-run` | Hiçbir dosya/servis değiştirmeden yapılacak işlemleri önizler. |
@@ -81,7 +81,7 @@ Parametreli kullanım (doğrudan veya çevrimdışı):
 | PHP 8.5 | `linux/betaguard_lin_8.5.so` | x86_64 | NTS |
 | PHP 8.6 | `linux/betaguard_lin_8.6.so` | x86_64 | NTS |
 
-> **Mevcut Kısıtlar:** `v1.0.03` sürümünde Linux `ARM64 (aarch64)` ve Linux `ZTS (Thread-Safe)` ikilileri henüz yer almamaktadır.
+> **Mevcut Kısıtlar:** `v1.0.04` sürümünde Linux `ARM64 (aarch64)` ve Linux `ZTS (Thread-Safe)` ikilileri henüz yer almamaktadır.
 
 ### Windows (`x64`)
 
@@ -179,7 +179,7 @@ php -r "var_dump(extension_loaded('betaguard'), betaguard_loader_version());"
 php betaguard-wizard.php
 ```
 
-Beklenen sürüm çıktısı: `v1.0.03`.
+Beklenen sürüm çıktısı: `v1.0.04`.
 
 > Tanı işlemi bittikten sonra güvenlik için `betaguard-wizard.php` dosyasını web kök dizininden silin.
 
@@ -202,7 +202,7 @@ Get-FileHash .\win\php_betaguard_win_8.4.dll -Algorithm SHA256
 - **PHP 8.5+ dahili OPcache:** PHP 8.5'ten itibaren OPcache çekirdeğe gömülüdür; `zend_extension=opcache.so` satırı eklemeyin. Yükleyici dahili OPcache ile otomatik uyumlu çalışır.
 - **LiteSpeed / LSPHP Detached Mode:** `php.ini` değişikliğinden sonra işçileri `/usr/local/lsws/bin/lswsctrl reload`, `touch /usr/local/lsws/admin/tmp/.lsphp_restart.txt` veya `pkill -USR2 -f lsphp` ile yenileyin.
 - **Plesk `lsphp 8.4`:** İlgili PHP ikilisini (ör. `/opt/plesk/php/8.4/bin/php` veya `/usr/local/lsws/lsphp84/bin/php`) kullanarak `php -m` çıktısını kontrol edin.
-- **İndirme / Checksum sorunları:** [Releases](https://github.com/betaguards/betaloader/releases/tag/v1.0.03) sayfasından `betaguard-v1.0.03-linux.tar.gz` veya `betaguard-v1.0.03-windows.zip` arşivini indirip `--local-dir` / `-LocalDir` ile kurun.
+- **İndirme / Checksum sorunları:** [Releases](https://github.com/betaguards/betaloader/releases/tag/v1.0.04) sayfasından `betaguard-v1.0.04-linux.tar.gz` veya `betaguard-v1.0.04-windows.zip` arşivini indirip `--local-dir` / `-LocalDir` ile kurun.
 
 ---
 
@@ -223,7 +223,7 @@ Get-FileHash .\win\php_betaguard_win_8.4.dll -Algorithm SHA256
 PHP projelerinizi şifrelemek ve korumak için **BetaGuard Encoder** uygulamasını indirebilirsiniz (test için 7 günlük ücretsiz deneme içerir):
 
 - **Encoder Deposu:** **[https://github.com/betaguards/betaencoder](https://github.com/betaguards/betaencoder)**
-- **Doğrudan İndir (`v1.0.03` Windows ZIP):** **[BetaGuard Encoder v1.0.03 İndir](https://github.com/betaguards/betaencoder/releases/download/v1.0.03/betaguard-encoder-v1.0.03-windows.zip)**
+- **Doğrudan İndir (`v1.0.04` Windows ZIP):** **[BetaGuard Encoder v1.0.04 İndir](https://github.com/betaguards/betaencoder/releases/download/v1.0.04/betaguard-encoder-v1.0.04-windows.zip)**
 - **Tüm Encoder Sürümleri:** **[https://github.com/betaguards/betaencoder/releases](https://github.com/betaguards/betaencoder/releases)**
 - **Ticari Lisans Satın Al:** **[https://betasoft.com.tr](https://betasoft.com.tr)**
 

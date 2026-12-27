@@ -10,7 +10,7 @@ set -euo pipefail
 # GitHub / Dağıtım Yapılandırması (tek yerden düzenleyin veya env/bayrak ile geçin)
 # ==============================================================================
 BETAGUARD_GITHUB_REPO="${BETAGUARD_GITHUB_REPO:-betaguards/betaloader}"
-BETAGUARD_VERSION="${BETAGUARD_VERSION:-v1.0.03}"
+BETAGUARD_VERSION="${BETAGUARD_VERSION:-v1.0.04}"
 BETAGUARD_BRANCH="${BETAGUARD_BRANCH:-main}"
 BETAGUARD_SOURCE="${BETAGUARD_SOURCE:-releases}"   # releases | raw
 BETAGUARD_BASE_URL="${BETAGUARD_BASE_URL:-}"       # Özel HTTP/HTTPS dizin URL'si
@@ -86,8 +86,13 @@ if [[ "$BETAGUARD_DRY_RUN" -eq 0 && "$(id -u)" -ne 0 ]]; then
 fi
 
 ARCH="$(uname -m)"
-if [[ "$ARCH" != "x86_64" && "$ARCH" != "amd64" ]]; then
-  log_err "Desteklenmeyen mimari: $ARCH (yalnız x86_64 desteklenir)."
+SO_PREFIX="betaguard_lin"
+if [[ "$ARCH" == "x86_64" || "$ARCH" == "amd64" ]]; then
+  SO_PREFIX="betaguard_lin"
+elif [[ "$ARCH" == "aarch64" || "$ARCH" == "arm64" ]]; then
+  SO_PREFIX="betaguard_lin_arm64"
+else
+  log_err "Desteklenmeyen mimari: $ARCH (x86_64 ve aarch64/arm64 desteklenir)."
   exit 1
 fi
 
@@ -430,7 +435,7 @@ for php_bin in "${FOUND_PHPS[@]}"; do
   fi
 
   ext_dir="$("$php_bin" -r 'echo ini_get("extension_dir");' 2>/dev/null || true)"
-  so_name="betaguard_lin_${mm}.so"
+  so_name="${SO_PREFIX}_${mm}.so"
   if [[ -z "$ext_dir" ]]; then
     log_warn "extension_dir okunamadı: $php_bin"
     continue
