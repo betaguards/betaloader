@@ -1,5 +1,7 @@
 # BetaGuard PHP Loader
 
+[![Sürüm](https://img.shields.io/github/v/release/betaguards/betaloader?label=S%C3%BCr%C3%BCm&style=flat-square&color=2563eb)](https://github.com/betaguards/betaloader/releases) [![İndirme](https://img.shields.io/github/downloads/betaguards/betaloader/total?label=%C4%B0ndirme&style=flat-square&color=16a34a)](https://github.com/betaguards/betaloader/releases) [![PHP](https://img.shields.io/badge/PHP-8.1--8.6-777bb4?style=flat-square&logo=php&logoColor=white)](https://github.com/betaguards/betaloader/releases) [![Platform](https://img.shields.io/badge/Platform-Linux%20%26%20Windows-0ea5e9?style=flat-square)](https://github.com/betaguards/betaloader/releases) [![Yıldız](https://img.shields.io/github/stars/betaguards/betaloader?label=Y%C4%B1ld%C4%B1z&style=flat-square&color=f59e0b)](https://github.com/betaguards/betaloader/stargazers) [![Lisans: MIT](https://img.shields.io/badge/Lisans-MIT-yellow.svg?style=flat-square)](./LICENSE)
+
 > **Diller:** [English (README.md)](./README.md) | **Türkçe**
 
 **BetaGuard** ile korunan PHP uygulamalarını sunucuda çalıştırmak için resmi yükleyici ikilileri ve otomatik çoklu panel kurulum betikleri (`v1.0.01`).
